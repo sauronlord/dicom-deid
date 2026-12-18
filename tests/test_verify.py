@@ -4,7 +4,6 @@ from pathlib import Path
 import pydicom
 import pytest
 
-from deid import burned_in
 from deid import verify as verifier
 from deid.burned_in import redact_dicom_pixels
 from deid.dicom_scrub import UIDMapper, scrub_file
