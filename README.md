@@ -129,4 +129,4 @@ examples/            synthetic batch example
 
 ## Licence
 
-Not yet chosen. Add a licence before accepting outside contributions.
+MIT. See [LICENSE](LICENSE).
