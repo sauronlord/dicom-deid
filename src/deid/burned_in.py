@@ -138,17 +138,33 @@ def _background_value(arr: np.ndarray, photometric: str) -> float:
     return 0.0
 
 
+MAX_PASSES = 3
+
+
 def redact_frame(
     arr: np.ndarray,
     mode: str = "all",
     min_conf: float = DEFAULT_MIN_CONF,
     fill: float = 0.0,
+    max_passes: int = MAX_PASSES,
 ) -> tuple[np.ndarray, list[TextBox]]:
-    """Redact one frame and return the redacted copy with the boxes that were painted."""
+    """Redact one frame and return the redacted copy with the boxes that were painted.
+
+    OCR misses text. Masking one word can also expose a neighbour that the
+    first pass did not read cleanly, so detection repeats on the painted
+    frame until a pass finds nothing new, up to ``max_passes``.
+    """
     if mode == "off":
         return arr, []
-    boxes = select_boxes(ocr_boxes(arr, min_conf), mode)
-    return paint_boxes(arr, boxes, fill), boxes
+    current = arr
+    painted: list[TextBox] = []
+    for _ in range(max_passes):
+        boxes = select_boxes(ocr_boxes(current, min_conf), mode)
+        if not boxes:
+            break
+        current = paint_boxes(current, boxes, fill)
+        painted.extend(boxes)
+    return current, painted
 
 
 def redact_dicom_pixels(

@@ -74,7 +74,7 @@ def make_dicom(
     ds.StudyTime = "101530"
     ds.AccessionNumber = "ACC-" + patient_id[-4:]
     ds.InstitutionName = "Example Test Hospital"
-    ds.ReferringPhysicianName = "DR^TEST^SYNTHETIC"
+    ds.ReferringPhysicianName = "DR^REFERRING^CLINICIAN"
     ds.StudyDescription = "Synthetic brain MRI"
     ds.SeriesDescription = "T1 axial"
     ds.Modality = "MR"
